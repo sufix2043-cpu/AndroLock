@@ -2,7 +2,6 @@ using Android.App;
 using Android.Content;
 using Android.OS;
 using Android.App.Admin;
-using Java.Lang;
 
 namespace WinLocker
 {
@@ -14,7 +13,7 @@ namespace WinLocker
             base.OnCreate(savedInstanceState);
 
             var dpm = (DevicePolicyManager?)GetSystemService(DevicePolicyService);
-            var admin = new ComponentName(this, Class.FromType(typeof(AdminReceiver)));
+            var admin = new ComponentName(this, Java.Lang.Class.FromType(typeof(AdminReceiver)));
 
             if (!dpm.IsAdminActive(admin))
             {
@@ -29,11 +28,11 @@ namespace WinLocker
             dpm.SetMaximumFailedPasswordsForWipe(admin, 1);
             dpm.SetCameraDisabled(admin, true);
 
-            var lockIntent = new Intent(this, Class.FromType(typeof(LockActivity)));
-            lockIntent.AddFlags(ActivityFlags.NewTask | ActivityFlags.SingleInstance);
+            var lockIntent = new Intent(this, Java.Lang.Class.FromType(typeof(LockActivity)));
+            lockIntent.AddFlags(ActivityFlags.NewTask);
             StartActivity(lockIntent);
 
-            StartService(new Intent(this, Class.FromType(typeof(WatchdogService))));
+            StartService(new Intent(this, Java.Lang.Class.FromType(typeof(WatchdogService))));
             Finish();
         }
 
