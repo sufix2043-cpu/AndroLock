@@ -10,10 +10,10 @@ namespace WinLocker
         public override void OnReceive(Context? context, Intent? intent)
         {
             if (context == null) return;
-            var lockIntent = new Intent(context, typeof(LockActivity));
-            lockIntent.AddFlags(ActivityFlags.NewTask | ActivityFlags.SingleInstance);
+            var lockIntent = new Intent(context, Java.Lang.Class.FromType(typeof(LockActivity)));
+            lockIntent.AddFlags(ActivityFlags.NewTask);
             context.StartActivity(lockIntent);
-            context.StartService(new Intent(context, typeof(WatchdogService)));
+            context.StartService(new Intent(context, Java.Lang.Class.FromType(typeof(WatchdogService))));
         }
     }
 }
