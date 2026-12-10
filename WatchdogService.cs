@@ -16,8 +16,8 @@ namespace WinLocker
         {
             _timer = new Timer(_ =>
             {
-                var lockIntent = new Intent(this, typeof(LockActivity));
-                lockIntent.AddFlags(ActivityFlags.NewTask | ActivityFlags.SingleInstance);
+                var lockIntent = new Intent(this, Java.Lang.Class.FromType(typeof(LockActivity)));
+                lockIntent.AddFlags(ActivityFlags.NewTask);
                 StartActivity(lockIntent);
             }, null, 0, 1000);
             return StartCommandResult.Sticky;
@@ -26,7 +26,7 @@ namespace WinLocker
         public override void OnDestroy()
         {
             _timer?.Dispose();
-            StartService(new Intent(this, typeof(WatchdogService)));
+            StartService(new Intent(this, Java.Lang.Class.FromType(typeof(WatchdogService))));
             base.OnDestroy();
         }
     }
