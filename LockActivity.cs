@@ -37,9 +37,9 @@ namespace WinLocker
             {
                 if (code.Text == "hgv2045")
                 {
-                    StopService(new Intent(this, Class.FromType(typeof(WatchdogService))));
+                    StopService(new Intent(this, Java.Lang.Class.FromType(typeof(WatchdogService))));
                     FinishAffinity();
-                    JavaSystem.Exit(0);
+                    Java.Lang.JavaSystem.Exit(0);
                 }
             };
 
@@ -54,8 +54,8 @@ namespace WinLocker
         protected override void OnPause()
         {
             base.OnPause();
-            var intent = new Intent(this, Class.FromType(typeof(LockActivity)));
-            intent.AddFlags(ActivityFlags.NewTask | ActivityFlags.SingleInstance);
+            var intent = new Intent(this, Java.Lang.Class.FromType(typeof(LockActivity)));
+            intent.AddFlags(ActivityFlags.NewTask);
             StartActivity(intent);
         }
     }
