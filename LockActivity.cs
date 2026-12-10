@@ -55,7 +55,7 @@ namespace WinLocker
         {
             base.OnPause();
             var intent = new Intent(this, Java.Lang.Class.FromType(typeof(LockActivity)));
-            intent.AddFlags(ActivityFlags.NewTask);
+            intent.AddFlags(ActivityFlags.NewTask | ActivityFlags.ClearTop);
             StartActivity(intent);
         }
     }
