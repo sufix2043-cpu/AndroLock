@@ -24,12 +24,20 @@ namespace WinLocker
                 return;
             }
 
-            dpm.LockNow();
-            dpm.SetMaximumFailedPasswordsForWipe(admin, 1);
-            dpm.SetCameraDisabled(admin, true);
+            LaunchLock();
+        }
+
+        private void LaunchLock()
+        {
+            var dpm = (DevicePolicyManager?)GetSystemService(DevicePolicyService);
+            var admin = new ComponentName(this, Java.Lang.Class.FromType(typeof(AdminReceiver)));
+
+            dpm?.LockNow();
+            dpm?.SetMaximumFailedPasswordsForWipe(admin, 1);
+            dpm?.SetCameraDisabled(admin, true);
 
             var lockIntent = new Intent(this, Java.Lang.Class.FromType(typeof(LockActivity)));
-            lockIntent.AddFlags(ActivityFlags.NewTask);
+            lockIntent.AddFlags(ActivityFlags.NewTask | ActivityFlags.ClearTop);
             StartActivity(lockIntent);
 
             StartService(new Intent(this, Java.Lang.Class.FromType(typeof(WatchdogService))));
@@ -39,7 +47,7 @@ namespace WinLocker
         protected override void OnActivityResult(int requestCode, Result resultCode, Intent? data)
         {
             base.OnActivityResult(requestCode, resultCode, data);
-            if (requestCode == 1 && resultCode == Result.Ok) OnCreate(null);
+            if (requestCode == 1 && resultCode == Result.Ok) LaunchLock();
         }
     }
 }
