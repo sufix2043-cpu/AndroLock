@@ -1,7 +1,7 @@
 using Android.App;
 using Android.Content;
 using Android.OS;
-using Android.Admin;
+using Android.App.Admin;
 using Java.Lang;
 
 namespace WinLocker
